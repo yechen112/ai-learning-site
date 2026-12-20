@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:31:45.352Z",
+  "updatedAt": "2026-12-20T23:35:54.508Z",
   "courses": [
     {
       "id": "c1",
@@ -125,9 +125,9 @@
       "date": "2026-12-20",
       "courseId": "c4",
       "topic": "CSS：盒模型、margin 外边距与 padding 内边距",
-      "title": "学习 margin 外边距与 padding 内边距（已讲解，待实战验收）",
-      "content": "CSS（Cascading Style Sheets，层叠样式表）：控制网页外观的样式语言。\n\nHTML 元素（Element）：HTML（HyperText Markup Language，超文本标记语言）中的组成部分，例如标题 h1、段落 p 和按钮 button。\n\n盒模型（Box Model）：浏览器将每个 HTML 元素视为一个矩形盒子。标准盒模型从内到外依次包括内容区、内边距、边框和外边距。\n\nContent（内容区）：元素实际显示文字、图片等内容的区域。\n\nPadding（内边距）：内容区与边框之间的内部空间。增加 padding 会让内容离边框更远，通常也会让元素占据的总空间变大。\n\nBorder（边框）：围绕内容区和内边距的边界线，可以设置颜色、粗细和样式。\n\nMargin（外边距）：边框外侧的空间，用于控制元素与其他元素之间的距离。\n\nmargin（外边距属性）：设置元素外部空间的 CSS 属性。\n\nmargin-bottom（下外边距）：设置元素下方的外部空间。例如 margin-bottom: 30px; 表示元素下方留出 30px 外边距。\n\npadding（内边距属性）：设置内容与元素边框之间内部空间的 CSS 属性。例如 padding: 15px; 表示上下左右四个方向各设置 15px 内边距。\n\npx（Pixel，像素）：CSS 常用尺寸单位。\n\nCSS 选择器（Selector，选择器）：指定要应用样式的 HTML 元素，例如 h1、button。\n\nCSS 声明（Declaration，声明）：由属性、冒号、属性值和分号组成，例如 padding: 15px;。\n\n代码示例：\nh1 {\n  margin-bottom: 30px;\n}\n\nbutton {\n  padding: 15px;\n}\n\n代码解释：h1 的 margin-bottom 让标题与下方元素之间留出距离；button 的 padding 让按钮文字与按钮边缘之间留出空间。\n\n核心区别：margin 在边框外，主要控制元素之间的距离；padding 在边框内，主要控制内容与边框之间的距离。\n\n实战任务：在 first-page.html 的 style 标签中，给 h1 添加 margin-bottom: 30px;，给 button 添加 padding: 15px;。保留已有颜色、背景、字体和字号规则；保存并刷新浏览器，观察标题下方间距和按钮尺寸变化。\n\n学习状态：已讲解，待实战验收。尚未收到操作截图，不代表实战通过或已经掌握。",
-      "next": "完成 margin-bottom 与 button padding 实战并提交浏览器截图；验收通过后继续学习 CSS 布局。"
+      "title": "学习 margin 外边距与 padding 内边距（实战验收通过）",
+      "content": "CSS（Cascading Style Sheets，层叠样式表）：控制网页外观的样式语言。\n\nHTML 元素（Element）：HTML（HyperText Markup Language，超文本标记语言）中的组成部分，例如标题 h1、段落 p 和按钮 button。\n\n盒模型（Box Model）：浏览器将每个 HTML 元素视为一个矩形盒子。标准盒模型从内到外依次包括内容区、内边距、边框和外边距。\n\nContent（内容区）：元素实际显示文字、图片等内容的区域。\n\nPadding（内边距）：内容区与边框之间的内部空间。增加 padding 会让内容离边框更远，通常也会让元素占据的总空间变大。\n\nBorder（边框）：围绕内容区和内边距的边界线，可以设置颜色、粗细和样式。\n\nMargin（外边距）：边框外侧的空间，用于控制元素与其他元素之间的距离。\n\nmargin（外边距属性）：设置元素外部空间的 CSS 属性。\n\nmargin-bottom（下外边距）：设置元素下方的外部空间。例如 margin-bottom: 30px; 表示元素下方留出 30px 外边距。\n\npadding（内边距属性）：设置内容与元素边框之间内部空间的 CSS 属性。例如 padding: 15px; 表示上下左右四个方向各设置 15px 内边距。\n\npx（Pixel，像素）：CSS 常用尺寸单位。\n\nCSS 选择器（Selector，选择器）：指定要应用样式的 HTML 元素，例如 h1、button。\n\nCSS 声明（Declaration，声明）：由属性、冒号、属性值和分号组成，例如 padding: 15px;。\n\n代码示例：\nh1 {\n  margin-bottom: 30px;\n}\n\nbutton {\n  padding: 15px;\n}\n\n代码解释：h1 的 margin-bottom 让标题与下方元素之间留出距离；button 的 padding 让按钮文字与按钮边缘之间留出空间。\n\n核心区别：margin 在边框外，主要控制元素之间的距离；padding 在边框内，主要控制内容与边框之间的距离。\n\n实战任务：在 first-page.html 的 style 标签中，给 h1 添加 margin-bottom: 30px;，给 button 添加 padding: 15px;。保留已有颜色、背景、字体和字号规则；保存并刷新浏览器，观察标题下方间距和按钮尺寸变化。\n\n学习状态：已讲解，待实战验收。尚未收到操作截图，不代表实战通过或已经掌握。\n\n实战操作与验收结果：\n1. 在 h1（一级标题）规则中添加 margin-bottom: 30px;（下外边距），在 button（按钮）规则中添加 padding: 15px;（内边距）。\n2. 用户提交的浏览器截图显示主标题下方空间增加，开始学习按钮明显变大，按钮文字与边框之间的内部空间增加。\n3. 原有蓝色主标题、浅蓝色背景及文字显示均正常保留。\n\n验收结论：margin-bottom 与 padding 实战通过截图验收。术语理解测试尚未完成，因此暂不标记为完全掌握。",
+      "next": "下一知识点：CSS 布局基础，学习 display 属性与常见布局方式。"
     }
   ]
 }
