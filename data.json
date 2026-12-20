@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:39:10.909Z",
+  "updatedAt": "2026-12-20T23:39:50.381Z",
   "courses": [
     {
       "id": "c1",
@@ -128,6 +128,15 @@
       "title": "学习 margin 外边距与 padding 内边距（实战与知识检查通过）",
       "content": "CSS（Cascading Style Sheets，层叠样式表）：控制网页外观的样式语言。\n\nHTML 元素（Element）：HTML（HyperText Markup Language，超文本标记语言）中的组成部分，例如标题 h1、段落 p 和按钮 button。\n\n盒模型（Box Model）：浏览器将每个 HTML 元素视为一个矩形盒子。标准盒模型从内到外依次包括内容区、内边距、边框和外边距。\n\nContent（内容区）：元素实际显示文字、图片等内容的区域。\n\nPadding（内边距）：内容区与边框之间的内部空间。增加 padding 会让内容离边框更远，通常也会让元素占据的总空间变大。\n\nBorder（边框）：围绕内容区和内边距的边界线，可以设置颜色、粗细和样式。\n\nMargin（外边距）：边框外侧的空间，用于控制元素与其他元素之间的距离。\n\nmargin（外边距属性）：设置元素外部空间的 CSS 属性。\n\nmargin-bottom（下外边距）：设置元素下方的外部空间。例如 margin-bottom: 30px; 表示元素下方留出 30px 外边距。\n\npadding（内边距属性）：设置内容与元素边框之间内部空间的 CSS 属性。例如 padding: 15px; 表示上下左右四个方向各设置 15px 内边距。\n\npx（Pixel，像素）：CSS 常用尺寸单位。\n\nCSS 选择器（Selector，选择器）：指定要应用样式的 HTML 元素，例如 h1、button。\n\nCSS 声明（Declaration，声明）：由属性、冒号、属性值和分号组成，例如 padding: 15px;。\n\n代码示例：\nh1 {\n  margin-bottom: 30px;\n}\n\nbutton {\n  padding: 15px;\n}\n\n代码解释：h1 的 margin-bottom 让标题与下方元素之间留出距离；button 的 padding 让按钮文字与按钮边缘之间留出空间。\n\n核心区别：margin 在边框外，主要控制元素之间的距离；padding 在边框内，主要控制内容与边框之间的距离。\n\n实战任务：在 first-page.html 的 style 标签中，给 h1 添加 margin-bottom: 30px;，给 button 添加 padding: 15px;。保留已有颜色、背景、字体和字号规则；保存并刷新浏览器，观察标题下方间距和按钮尺寸变化。\n\n学习状态：已讲解，待实战验收。尚未收到操作截图，不代表实战通过或已经掌握。\n\n实战操作与验收结果：\n1. 在 h1（一级标题）规则中添加 margin-bottom: 30px;（下外边距），在 button（按钮）规则中添加 padding: 15px;（内边距）。\n2. 用户提交的浏览器截图显示主标题下方空间增加，开始学习按钮明显变大，按钮文字与边框之间的内部空间增加。\n3. 原有蓝色主标题、浅蓝色背景及文字显示均正常保留。\n\n验收结论：margin-bottom 与 padding 实战通过截图验收。术语理解测试尚未完成，因此暂不标记为完全掌握。\n\n知识检查结果：用户正确说明 margin 控制元素外部距离、padding 控制元素内部空间；正确选择 padding 增加按钮文字与边框之间的距离；正确选择 margin 调整标题与下方段落之间的距离。用户将属性名误重复输入为 paddingpadding，已纠正为 padding。实战验收与概念检查均通过。",
       "next": "进入 CSS display（显示方式）与基础布局知识点。"
+    },
+    {
+      "id": "r8",
+      "date": "2026-12-20",
+      "courseId": "c4",
+      "topic": "CSS display 显示方式：block、inline、inline-block",
+      "title": "学习 display 显示方式与基础排列规则（已讲解，待实战验收）",
+      "content": "CSS（Cascading Style Sheets，层叠样式表）：用于控制网页外观和布局的样式语言。\n\ndisplay（显示方式属性）：CSS 属性，用来决定 HTML 元素在页面中如何参与排列和布局。\n\nblock（块级显示）：元素通常独占一行，后续元素一般从下一行开始。常见元素有 h1（一级标题）、p（段落）、div（通用容器）。块级元素通常可以设置 width（宽度）和 height（高度）。\n\ninline（行内显示）：元素通常不会独占一行，可以与其他行内内容并排显示。width（宽度）和 height（高度）通常不能像块级元素那样直接控制其布局尺寸。常见元素有 span（行内容器）和 a（链接）。\n\ninline-block（行内块级显示）：元素可以与其他内容并排，同时可以设置 width（宽度）、height（高度）、padding（内边距）和 margin（外边距）。按钮常呈现类似行内块级元素的排列效果。\n\nHTML（HyperText Markup Language，超文本标记语言）：定义网页内容结构的标记语言。\n\nHTML 元素（Element）：由标签及其内容构成的网页组成部分，例如 h1、p、div、span、a、button。\n\n属性（Property）：CSS 声明中指定要控制的样式名称，例如 display。\n\n属性值（Value）：赋给 CSS 属性的具体设置，例如 display: block 中的 block。\n\n换行（Line break）：内容从当前行转到下一行显示的排版行为。\n\n实战任务：在 first-page.html 的 style 标签中新增 h2 规则：\nh2 {\n  display: inline-block;\n  background-color: white;\n  padding: 8px;\n}\n保存并刷新浏览器。观察“我正在学习的技能”标题：白色背景应贴合标题文字周围，而不是横跨整行。display: inline-block 让标题按内容宽度显示，同时允许 padding 生效。\n\n学习状态：已讲解，待实战验收。尚未收到截图，不代表实战通过或已经掌握。",
+      "next": "完成 h2 的 inline-block 实战并提交浏览器截图；验收后检查 block、inline、inline-block 的区别。"
     }
   ]
 }
