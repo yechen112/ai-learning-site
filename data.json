@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:22:00.284Z",
+  "updatedAt": "2026-12-20T23:24:26.117Z",
   "courses": [
     {
       "id": "c1",
@@ -116,9 +116,9 @@
       "date": "2026-12-20",
       "courseId": "c4",
       "topic": "CSS：字体系列 font-family",
-      "title": "学习 font-family 字体系列属性（已讲解，待实战验收）",
-      "content": "font-family（Font Family，字体系列属性）：CSS（Cascading Style Sheets，层叠样式表）中用于指定文字使用哪一种字体或字体类别的属性。\n\nCSS（层叠样式表）：控制网页外观的样式语言，可以设置颜色、字体、大小、间距和布局。\n\nbody（网页主体）：HTML（HyperText Markup Language，超文本标记语言）中承载网页主要可见内容的区域。对 body 设置字体，通常会让页面内文字继承该字体，除非子元素另有设置。\n\n字体（Font）：文字显示出来的具体外观，例如字形、笔画和风格。\n\n字体系列（Font Family）：一组具有相似设计特征的字体名称或类别。\n\nArial：一种常见的西文字体名称。设备未安装时，浏览器会尝试使用后续备用字体。\n\nsans-serif（无衬线字体）：一种字体类别，字形笔画末端通常没有额外装饰。它不是某一个具体字体名称，而是通用字体类别。\n\n备用字体（Fallback Font）：当设备没有安装前面指定的字体时，浏览器尝试使用后面列出的字体。font-family 通常用逗号分隔多个候选字体，最后可写通用字体类别。\n\nCSS 选择器（Selector，选择器）：指定要应用样式的 HTML 元素，例如 body。\n\nCSS 属性（Property，属性）：指定要调整的外观项目，例如 font-family。\n\nCSS 属性值（Value，属性值）：指定属性设置成什么，例如 Arial, sans-serif。\n\n代码示例：\nbody {\n  font-family: Arial, sans-serif;\n}\n\n代码解释：body 选中网页主体；font-family 指定字体；Arial 是优先尝试的字体；sans-serif 是设备缺少 Arial 时可使用的通用备用字体类别。\n\n与 font-size（字体大小属性）的区别：font-size 控制文字有多大；font-family 控制文字使用哪种字体。两者可以同时设置。\n\n实战任务：在 first-page.html 的 head（网页头部）中的 style（样式标签）内新增 body { font-family: Arial, sans-serif; }，保留已有 h1 颜色、字号和 body 背景颜色；保存并刷新浏览器，检查文字字体是否变化、页面其他样式是否保留。\n\n学习状态：已讲解，待实战验收。尚未收到修改后的截图，不代表实战通过或已经掌握。",
-      "next": "完成 font-family 字体系列实战并提交浏览器截图；验收通过后继续学习 CSS 间距属性。"
+      "title": "学习 font-family 字体系列属性（实战验收通过）",
+      "content": "font-family（Font Family，字体系列属性）：CSS（Cascading Style Sheets，层叠样式表）中用于指定文字使用哪一种字体或字体类别的属性。\n\nCSS（层叠样式表）：控制网页外观的样式语言，可以设置颜色、字体、大小、间距和布局。\n\nbody（网页主体）：HTML（HyperText Markup Language，超文本标记语言）中承载网页主要可见内容的区域。对 body 设置字体，通常会让页面内文字继承该字体，除非子元素另有设置。\n\n字体（Font）：文字显示出来的具体外观，例如字形、笔画和风格。\n\n字体系列（Font Family）：一组具有相似设计特征的字体名称或类别。\n\nArial：一种常见的西文字体名称。设备未安装时，浏览器会尝试使用后续备用字体。\n\nsans-serif（无衬线字体）：一种字体类别，字形笔画末端通常没有额外装饰。它不是某一个具体字体名称，而是通用字体类别。\n\n备用字体（Fallback Font）：当设备没有安装前面指定的字体时，浏览器尝试使用后面列出的字体。font-family 通常用逗号分隔多个候选字体，最后可写通用字体类别。\n\nCSS 选择器（Selector，选择器）：指定要应用样式的 HTML 元素，例如 body。\n\nCSS 属性（Property，属性）：指定要调整的外观项目，例如 font-family。\n\nCSS 属性值（Value，属性值）：指定属性设置成什么，例如 Arial, sans-serif。\n\n代码示例：\nbody {\n  font-family: Arial, sans-serif;\n}\n\n代码解释：body 选中网页主体；font-family 指定字体；Arial 是优先尝试的字体；sans-serif 是设备缺少 Arial 时可使用的通用备用字体类别。\n\n与 font-size（字体大小属性）的区别：font-size 控制文字有多大；font-family 控制文字使用哪种字体。两者可以同时设置。\n\n实战任务：在 first-page.html 的 head（网页头部）中的 style（样式标签）内新增 body { font-family: Arial, sans-serif; }，保留已有 h1 颜色、字号和 body 背景颜色；保存并刷新浏览器，检查文字字体是否变化、页面其他样式是否保留。\n\n学习状态：已讲解，待实战验收。尚未收到修改后的截图，不代表实战通过或已经掌握。\n\n实战操作与验收结果：\n1. 在 first-page.html 的 head（网页头部）中的 style（样式标签）内，为 body（网页主体）添加 font-family: Arial, sans-serif;（设置字体系列）。\n2. 若 body 已有 background-color（背景颜色）规则，应合并到同一个 body 规则中，避免重复书写选择器。\n3. 用户提交的浏览器截图显示标题、段落和技能文字正常显示，蓝色主标题、浅蓝色背景以及先前字号设置均保留，整体呈现无衬线字体风格。\n4. 验收边界：截图能确认页面显示效果正常，但不能单凭截图确认实际使用的字体名称；中文字符可能由系统的中文备用字体渲染。\n\n验收结论：font-family 实战通过截图验收。术语理解测试尚未完成，因此暂不标记为完全掌握。",
+      "next": "下一知识点：CSS margin（外边距）和 padding（内边距），学习控制元素之间及元素内部的空间。"
     }
   ]
 }
