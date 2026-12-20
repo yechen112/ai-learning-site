@@ -1,21 +1,1152 @@
-{
-  "updatedAt": "2026-12-19T12:00:00.000Z",
-  "courses": [
-    {
-      "id": "c1",
-      "title": "认识 AI、LLM、Prompt 与 Agent",
-      "status": "done",
-      "note": "建立 AI 核心概念框架"
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的 AI 学习管理站</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #0f766e;
+      --primary-hover: #0d625c;
+      --primary-soft: #e6f4f1;
+      --amber-soft: #fff3df;
+      --amber: #a76512;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
-  ],
-  "records": [
-    {
-      "id": "r1",
-      "date": "2026-12-19",
-      "topic": "认识 AI、LLM、Prompt 与 Agent",
-      "title": "提高了AI（人工智能）LLM（大语言模型）Prompt（提示词）Agent（智能体）的理解",
-      "content": "AI（人工智能）：最外层的总概念，指让计算机具备感知、推理、生成或决策能力的各类技术统称（包含传统规则系统、机器学习、深度学习等）。\nLLM（大语言模型）：AI 下的核心分支之一，通过海量文本训练出来的神经网络模型（如 Gemini、GPT 等），擅长理解语境、续写、翻译、总结和写代码。\nPrompt（提示词）：你给 LLM 的输入指令与上下文（角色设定、任务目标、约束条件、示例等）。它相当于\"提问与派工单\"，决定模型往哪个方向输出。\nAgent（智能体）：在 LLM 之上加了目标拆解、记忆、工具调用（查搜索、跑代码、读写文件/日程）和循环校验的系统。如果说 LLM 是\"会答题的大脑\"，Agent 就是\"能自己定步骤、调工具把事办完的执行者\"。",
-      "next": "Prompt提示词使用不熟练，Agent智能体只是了解了它的运行逻辑，等待实战操作"
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  ]
-}
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .container {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+      flex: 1;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .page-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-doing {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .progress-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .item-body {
+      font-size: 14px;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .item-next {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .course-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .sync-status {
+      font-size: 13px;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      color: #475569;
+      border: 1px solid var(--border);
+    }
+
+    .sync-status.ok {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #99f6e4;
+    }
+
+    .sync-status.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .grid-3,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .item {
+        flex-direction: column;
+      }
+
+      .course-actions {
+        width: 100%;
+      }
+
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo">AI</div>
+        <div>
+          <h1>我的 AI 学习管理站</h1>
+          <p>把学习目标变成每天可执行的行动</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-btn active" data-tab="overview">总览</button>
+        <button class="nav-btn" data-tab="courses">课程管理</button>
+        <button class="nav-btn" data-tab="practice">每日练习</button>
+        <button class="nav-btn" data-tab="records">学习记录</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 总览 -->
+    <section id="tab-overview" class="section active">
+      <h2 class="page-title">学习总览</h2>
+      <p class="page-desc">查看当前学习进度与云端同步状态。</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-label">课程总数</div>
+          <div class="stat-value" id="stat-courses">0</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">已完成课程</div>
+          <div class="stat-value" id="stat-done">0</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">累计学习记录</div>
+          <div class="stat-value" id="stat-records">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="progress-line">
+          <span>总体课程完成度</span>
+          <strong id="overview-progress-text">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overview-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">最近学习记录</div>
+          <button class="btn btn-secondary" onclick="switchTab('records')">查看全部记录</button>
+        </div>
+        <div id="overview-latest" class="list"></div>
+      </div>
+    </section>
+
+    <!-- 课程管理 -->
+    <section id="tab-courses" class="section">
+      <h2 class="page-title">课程管理</h2>
+      <p class="page-desc">管理 5 个阶段的 AI 学习课程与完成状态，变更会自动同步到 data.json。</p>
+
+      <div class="card">
+        <div class="progress-line">
+          <span>课程整体进度</span>
+          <strong id="course-progress-text">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="course-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 12px;">新增课程</div>
+        <form id="course-form">
+          <div class="form-grid">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="course-stage">所属阶段</label>
+              <select id="course-stage">
+                <option value="阶段一 · AI 入门">阶段一 · AI 入门</option>
+                <option value="阶段二 · 网页开发">阶段二 · 网页开发</option>
+                <option value="阶段三 · 编程与数据">阶段三 · 编程与数据</option>
+                <option value="阶段四 · 自动化与 Agent">阶段四 · 自动化与 Agent</option>
+                <option value="阶段五 · 网络安全">阶段五 · 网络安全</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="course-status">当前状态</label>
+              <select id="course-status">
+                <option value="todo">未开始</option>
+                <option value="doing">进行中</option>
+                <option value="done">已完成</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="course-title">课程名称</label>
+            <input type="text" id="course-title" placeholder="例如：Prompt 结构化提示词进阶" required />
+          </div>
+          <div class="field">
+            <label for="course-desc">课程简介 / 目标（可选）</label>
+            <input type="text" id="course-desc" placeholder="例如：重点练习 JSON 输出与角色约束" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">添加课程</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-courses">恢复默认 9 门课程（保留状态）</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">课程列表</div>
+          <span class="badge" id="course-count-badge">0 门课程</span>
+        </div>
+        <div id="course-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- 每日练习 -->
+    <section id="tab-practice" class="section">
+      <h2 class="page-title">每日练习</h2>
+      <p class="page-desc">记录今天学到的核心概念、实战输出与下一步待解决的问题。</p>
+
+      <div class="card">
+        <form id="record-form">
+          <div class="form-grid">
+            <div class="field" style="margin-bottom: 0;">
+              <label for="rec-date">日期</label>
+              <input type="date" id="rec-date" required />
+            </div>
+            <div class="field" style="margin-bottom: 0;">
+              <label for="rec-course">关联课程</label>
+              <select id="rec-course"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rec-title">一句话收获</label>
+            <input type="text" id="rec-title" placeholder="例如：提高了对 Prompt 和 Agent 的理解" required />
+          </div>
+          <div class="field">
+            <label for="rec-content">详细笔记 / 练习内容</label>
+            <textarea id="rec-content" placeholder="写下今天的笔记、对比总结或 Prompt 案例..." required></textarea>
+          </div>
+          <div class="field">
+            <label for="rec-next">问题 / 下一步</label>
+            <input type="text" id="rec-next" placeholder="例如：明天动手做一个简单的 Prompt 模板" />
+          </div>
+          <button type="submit" class="btn btn-primary">保存学习记录</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 学习记录 -->
+    <section id="tab-records" class="section">
+      <h2 class="page-title">学习记录</h2>
+      <p class="page-desc">回顾你保存过的每日学习内容，并配置跨设备自动同步。</p>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">GitHub 云端自动同步（data.json）</div>
+          <span class="badge" id="sync-badge">未连接</span>
+        </div>
+        <div class="form-grid">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="gh-owner">GitHub 用户名</label>
+            <input type="text" id="gh-owner" placeholder="yechen112" />
+          </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="gh-repo">仓库名</label>
+            <input type="text" id="gh-repo" placeholder="ai-learning-site" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="gh-branch">分支名</label>
+            <input type="text" id="gh-branch" placeholder="main" />
+          </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="gh-token">Fine-grained Token（仅保存在当前浏览器）</label>
+            <input type="password" id="gh-token" placeholder="粘贴你的 github_pat_..." autocomplete="off" />
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top: 8px;">
+          <button type="button" class="btn btn-primary" id="btn-save-sync">保存并立即同步</button>
+          <button type="button" class="btn btn-secondary" id="btn-pull-sync">仅从云端拉取</button>
+          <button type="button" class="btn btn-secondary" id="btn-export-json">导出 JSON 备份</button>
+          <label class="btn btn-secondary" style="margin: 0; cursor: pointer;">
+            导入 JSON
+            <input type="file" id="import-json-input" accept="application/json" style="display: none;" />
+          </label>
+        </div>
+        <div id="sync-status" class="sync-status">尚未配置 Token；配置后每次新增/删除记录或更新课程都会自动同步到仓库里的 data.json。</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">全部记录</div>
+          <span class="badge" id="record-count-badge">0 条记录</span>
+        </div>
+        <div id="record-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    个人学习工具 · 支持 GitHub Pages 与 data.json 跨设备自动同步
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "ai_learning_data_v2";
+    const SYNC_CFG_KEY = "ai_learning_gh_cfg_v1";
+
+    const DEFAULT_COURSES = [
+      { id: "c1", stage: "阶段一 · AI 入门", title: "认识 AI、LLM、Prompt 与 Agent", desc: "理解生成式 AI、大语言模型、提示词和智能体的基本概念。", status: "done" },
+      { id: "c3", stage: "阶段二 · 网页开发", title: "HTML：制作第一个网页", desc: "学习网页结构、标题、段落、列表和按钮。", status: "todo" },
+      { id: "c4", stage: "阶段二 · 网页开发", title: "CSS：美化营销落地页", desc: "学习颜色、字体、间距、布局和响应式设计。", status: "todo" },
+      { id: "c5", stage: "阶段二 · 网页开发", title: "JavaScript：加入网页交互", desc: "学习按钮事件、表单和基础交互。", status: "todo" },
+      { id: "c6", stage: "阶段三 · 编程与数据", title: "Python 编程基础", desc: "从变量、条件判断、循环和函数开始。", status: "todo" },
+      { id: "c7", stage: "阶段三 · 编程与数据", title: "数据采集与分析", desc: "学习网页数据采集、数据清洗和基础分析。", status: "todo" },
+      { id: "c8", stage: "阶段四 · 自动化与 Agent", title: "API 与多模型连接", desc: "理解 HTTP、JSON、API，并尝试连接不同模型。", status: "todo" },
+      { id: "c9", stage: "阶段四 · 自动化与 Agent", title: "自动化工作流与 AI Agent", desc: "学习工作流、工具调用和多步骤任务执行。", status: "todo" },
+      { id: "c10", stage: "阶段五 · 网络安全", title: "网络安全与授权渗透测试基础", desc: "学习网络基础、常见风险、授权测试和漏洞修复。", status: "todo" }
+    ];
+
+    const DEFAULT_DATA = {
+      updatedAt: "2026-12-19T12:00:00.000Z",
+      courses: DEFAULT_COURSES.map((c) => ({ ...c })),
+      records: [
+        {
+          id: "r1",
+          date: "2026-12-19",
+          courseId: "c1",
+          topic: "认识 AI、LLM、Prompt 与 Agent",
+          title: "提高了AI（人工智能）LLM（大语言模型）Prompt（提示词）Agent（智能体）的理解",
+          content:
+            "AI（人工智能）：最外层的总概念，指让计算机具备感知、推理、生成或决策能力的各类技术统称（包含传统规则系统、机器学习、深度学习等）。\n" +
+            "LLM（大语言模型）：AI 下的核心分支之一，通过海量文本训练出来的神经网络模型（如 Gemini、GPT 等），擅长理解语境、续写、翻译、总结和写代码。\n" +
+            "Prompt（提示词）：你给 LLM 的输入指令与上下文（角色设定、任务目标、约束条件、示例等）。它相当于\"提问与派工单\"，决定模型往哪个方向输出。\n" +
+            "Agent（智能体）：在 LLM 之上加了目标拆解、记忆、工具调用（查搜索、跑代码、读写文件/日程）和循环校验的系统。如果说 LLM 是\"会答题的大脑\"，Agent 就是\"能自己定步骤、调工具把事办完的执行者\"。",
+          next: "Prompt提示词使用不熟练，Agent智能体只是了解了它的运行逻辑，等待实战操作"
+        }
+      ]
+    };
+
+    const DEFAULT_SYNC_CFG = {
+      owner: "yechen112",
+      repo: "ai-learning-site",
+      branch: "main",
+      path: "data.json",
+      token: ""
+    };
+
+    function normalizeCourses(rawCourses) {
+      const list = Array.isArray(rawCourses) ? rawCourses.filter((c) => c && c.id !== "c2") : [];
+      const map = new Map(list.map((c) => [c.id, c]));
+      const merged = DEFAULT_COURSES.map((def) => {
+        const existing = map.get(def.id);
+        map.delete(def.id);
+        if (!existing) return { ...def };
+        return {
+          id: def.id,
+          stage: existing.stage || def.stage,
+          title: existing.title || def.title,
+          desc: existing.desc || existing.note || def.desc,
+          status: ["todo", "doing", "done"].includes(existing.status) ? existing.status : def.status
+        };
+      });
+      // 保留用户新增的自定义课程
+      for (const extra of map.values()) {
+        merged.push({
+          id: extra.id || "c" + Date.now(),
+          stage: extra.stage || "阶段一 · AI 入门",
+          title: extra.title || "未命名课程",
+          desc: extra.desc || extra.note || "",
+          status: ["todo", "doing", "done"].includes(extra.status) ? extra.status : "todo"
+        });
+      }
+      return merged;
+    }
+
+    function normalizeState(raw) {
+      if (!raw || typeof raw !== "object") {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+      const records = Array.isArray(raw.records)
+        ? raw.records
+        : Array.isArray(raw.logs)
+          ? raw.logs.map((l) => ({
+              id: l.id || "r" + Date.now(),
+              date: l.date || new Date().toISOString().slice(0, 10),
+              courseId: l.courseId || "",
+              topic: l.topic || "",
+              title: l.title || "",
+              content: l.content || l.detail || "",
+              next: l.next || ""
+            }))
+          : DEFAULT_DATA.records.map((r) => ({ ...r }));
+
+      return {
+        updatedAt: raw.updatedAt || new Date().toISOString(),
+        courses: normalizeCourses(raw.courses),
+        records
+      };
+    }
+
+    let state = loadData();
+    let syncCfg = loadSyncCfg();
+    let remoteSha = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveDataLocal() {
+      state.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadSyncCfg() {
+      try {
+        const raw = localStorage.getItem(SYNC_CFG_KEY);
+        if (raw) return { ...DEFAULT_SYNC_CFG, ...JSON.parse(raw) };
+      } catch (e) {}
+      return { ...DEFAULT_SYNC_CFG };
+    }
+
+    function saveSyncCfg() {
+      localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncCfg));
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function setSyncStatus(msg, type = "") {
+      const el = document.getElementById("sync-status");
+      const badge = document.getElementById("sync-badge");
+      el.textContent = msg;
+      el.className = "sync-status" + (type ? " " + type : "");
+      if (type === "ok") {
+        badge.textContent = "已同步";
+        badge.className = "badge badge-ok";
+      } else if (type === "err") {
+        badge.textContent = "同步异常";
+        badge.className = "badge badge-warn";
+      } else if (syncCfg.token) {
+        badge.textContent = "已配置";
+        badge.className = "badge";
+      } else {
+        badge.textContent = "未连接";
+        badge.className = "badge";
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function statusLabel(s) {
+      if (s === "done") return "已完成";
+      if (s === "doing") return "进行中";
+      return "未开始";
+    }
+
+    function statusBadgeClass(s) {
+      if (s === "done") return "badge badge-ok";
+      if (s === "doing") return "badge badge-doing";
+      return "badge";
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.querySelectorAll(".section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === "tab-" + tab);
+      });
+    }
+
+    function getCourseTopic(rec) {
+      if (rec.courseId) {
+        const found = state.courses.find((c) => c.id === rec.courseId);
+        if (found) return found.title;
+      }
+      return rec.topic || "日常练习";
+    }
+
+    function renderRecordItem(rec, withDelete = true) {
+      return `
+        <div class="item">
+          <div class="item-main">
+            <div class="item-meta">${escapeHtml(rec.date)} · ${escapeHtml(getCourseTopic(rec))}</div>
+            <div class="item-title">${escapeHtml(rec.title)}</div>
+            <div class="item-body">${escapeHtml(rec.content)}</div>
+            ${rec.next ? `<div class="item-next">问题 / 下一步：${escapeHtml(rec.next)}</div>` : ""}
+          </div>
+          ${withDelete ? `<button class="btn btn-danger" onclick="deleteRecord('${escapeHtml(rec.id)}')">删除</button>` : ""}
+        </div>
+      `;
+    }
+
+    function render() {
+      const total = state.courses.length;
+      const doneCount = state.courses.filter((c) => c.status === "done").length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById("stat-courses").textContent = total;
+      document.getElementById("stat-done").textContent = doneCount;
+      document.getElementById("stat-records").textContent = state.records.length;
+
+      document.getElementById("overview-progress-text").textContent = `${pct}%（${doneCount}/${total}）`;
+      document.getElementById("overview-progress-bar").style.width = `${pct}%`;
+      document.getElementById("course-progress-text").textContent = `${pct}%（${doneCount}/${total}）`;
+      document.getElementById("course-progress-bar").style.width = `${pct}%`;
+
+      const sortedRecords = [...state.records].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      document.getElementById("overview-latest").innerHTML = sortedRecords.length
+        ? sortedRecords.slice(0, 2).map((r) => renderRecordItem(r, false)).join("")
+        : `<div class="item-meta">暂无学习记录，去「每日练习」添加一条吧。</div>`;
+
+      document.getElementById("record-count-badge").textContent = `${state.records.length} 条记录`;
+      document.getElementById("record-list").innerHTML = sortedRecords.length
+        ? sortedRecords.map((r) => renderRecordItem(r, true)).join("")
+        : `<div class="item-meta">暂无学习记录。</div>`;
+
+      document.getElementById("course-count-badge").textContent = `${total} 门课程`;
+      document.getElementById("course-list").innerHTML = total
+        ? state.courses
+            .map(
+              (c) => `
+          <div class="item">
+            <div class="item-main">
+              <div class="item-meta">${escapeHtml(c.stage || "未分类阶段")}</div>
+              <div class="item-title">${escapeHtml(c.title)}</div>
+              ${c.desc ? `<div class="item-body">${escapeHtml(c.desc)}</div>` : ""}
+            </div>
+            <div class="course-actions">
+              <span class="${statusBadgeClass(c.status)}">${statusLabel(c.status)}</span>
+              <select onchange="updateCourseStatus('${escapeHtml(c.id)}', this.value)" style="width:auto; padding:6px 10px;">
+                <option value="todo" ${c.status === "todo" ? "selected" : ""}>未开始</option>
+                <option value="doing" ${c.status === "doing" ? "selected" : ""}>进行中</option>
+                <option value="done" ${c.status === "done" ? "selected" : ""}>已完成</option>
+              </select>
+              <button class="btn btn-danger" onclick="deleteCourse('${escapeHtml(c.id)}')">删除</button>
+            </div>
+          </div>
+        `
+            )
+            .join("")
+        : `<div class="item-meta">暂无课程。</div>`;
+
+      const courseSelect = document.getElementById("rec-course");
+      const currentVal = courseSelect.value;
+      courseSelect.innerHTML =
+        `<option value="">不关联课程</option>` +
+        state.courses.map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`).join("");
+      if (currentVal) courseSelect.value = currentVal;
+    }
+
+    async function ghFetch(url, options = {}) {
+      const headers = {
+        Accept: "application/vnd.github+json",
+        ...(options.headers || {})
+      };
+      if (syncCfg.token) {
+        headers.Authorization = `Bearer ${syncCfg.token.trim()}`;
+      }
+      return fetch(url, { ...options, headers });
+    }
+
+    function apiUrl() {
+      return `https://api.github.com/repos/${encodeURIComponent(syncCfg.owner.trim())}/${encodeURIComponent(syncCfg.repo.trim())}/contents/${syncCfg.path}`;
+    }
+
+    async function pullFromGitHub(silentIf404 = false) {
+      if (!syncCfg.token) {
+        setSyncStatus("请先填写 GitHub Fine-grained Token。", "err");
+        return null;
+      }
+      setSyncStatus("正在从 GitHub 拉取 data.json...");
+      try {
+        const res = await ghFetch(`${apiUrl()}?ref=${encodeURIComponent(syncCfg.branch || "main")}`);
+        if (res.status === 404) {
+          remoteSha = null;
+          if (silentIf404) return "not_found";
+          setSyncStatus("云端暂无 data.json，点击「保存并立即同步」即可创建并上传当前数据。", "err");
+          return "not_found";
+        }
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`HTTP ${res.status}: ${text.slice(0, 120)}`);
+        }
+        const meta = await res.json();
+        remoteSha = meta.sha;
+        const parsed = JSON.parse(base64ToUtf8(meta.content));
+        state = normalizeState(parsed);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        render();
+        setSyncStatus(`已从云端拉取最新数据（${new Date().toLocaleTimeString()}）。`, "ok");
+        return "ok";
+      } catch (err) {
+        setSyncStatus("拉取失败：" + err.message, "err");
+        return null;
+      }
+    }
+
+    async function pushToGitHub() {
+      if (!syncCfg.token) return;
+      setSyncStatus("正在同步到 GitHub data.json...");
+      try {
+        const check = await ghFetch(`${apiUrl()}?ref=${encodeURIComponent(syncCfg.branch || "main")}`);
+        if (check.ok) {
+          const meta = await check.json();
+          remoteSha = meta.sha;
+        } else if (check.status === 404) {
+          remoteSha = null;
+        }
+
+        const body = {
+          message: `sync: update data.json (${new Date().toISOString()})`,
+          content: utf8ToBase64(JSON.stringify(state, null, 2)),
+          branch: syncCfg.branch || "main"
+        };
+        if (remoteSha) body.sha = remoteSha;
+
+        const res = await ghFetch(apiUrl(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`HTTP ${res.status}: ${text.slice(0, 120)}`);
+        }
+        const saved = await res.json();
+        remoteSha = saved.content?.sha || remoteSha;
+        setSyncStatus(`同步成功！已写入 ${syncCfg.owner}/${syncCfg.repo} 的 data.json（${new Date().toLocaleTimeString()}）。`, "ok");
+      } catch (err) {
+        setSyncStatus("同步失败：" + err.message, "err");
+      }
+    }
+
+    function persistAndSync() {
+      saveDataLocal();
+      render();
+      if (syncCfg.token) pushToGitHub();
+    }
+
+    window.deleteRecord = function (id) {
+      if (!confirm("确定删除这条学习记录吗？")) return;
+      state.records = state.records.filter((r) => r.id !== id);
+      persistAndSync();
+    };
+
+    window.updateCourseStatus = function (id, status) {
+      const c = state.courses.find((x) => x.id === id);
+      if (!c) return;
+      c.status = status;
+      persistAndSync();
+    };
+
+    window.deleteCourse = function (id) {
+      if (!confirm("确定删除这门课程吗？")) return;
+      state.courses = state.courses.filter((c) => c.id !== id);
+      persistAndSync();
+    };
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("btn-reset-courses").addEventListener("click", () => {
+      if (!confirm("将补齐默认 9 门课程并保留已有学习状态，确定继续吗？")) return;
+      state.courses = normalizeCourses(state.courses);
+      persistAndSync();
+    });
+
+    document.getElementById("course-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const stage = document.getElementById("course-stage").value;
+      const status = document.getElementById("course-status").value;
+      const title = document.getElementById("course-title").value.trim();
+      const desc = document.getElementById("course-desc").value.trim();
+      if (!title) return;
+      state.courses.push({
+        id: "c" + Date.now(),
+        stage,
+        title,
+        desc,
+        status
+      });
+      e.target.reset();
+      persistAndSync();
+    });
+
+    document.getElementById("record-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("rec-date").value;
+      const courseId = document.getElementById("rec-course").value;
+      const course = state.courses.find((c) => c.id === courseId);
+      const title = document.getElementById("rec-title").value.trim();
+      const content = document.getElementById("rec-content").value.trim();
+      const next = document.getElementById("rec-next").value.trim();
+      if (!date || !title || !content) return;
+      state.records.unshift({
+        id: "r" + Date.now(),
+        date,
+        courseId,
+        topic: course ? course.title : "日常练习",
+        title,
+        content,
+        next
+      });
+      e.target.reset();
+      document.getElementById("rec-date").value = new Date().toISOString().slice(0, 10);
+      persistAndSync();
+      switchTab("records");
+    });
+
+    document.getElementById("btn-save-sync").addEventListener("click", async () => {
+      syncCfg.owner = document.getElementById("gh-owner").value.trim() || "yechen112";
+      syncCfg.repo = document.getElementById("gh-repo").value.trim() || "ai-learning-site";
+      syncCfg.branch = document.getElementById("gh-branch").value.trim() || "main";
+      syncCfg.token = document.getElementById("gh-token").value.trim();
+      saveSyncCfg();
+      if (!syncCfg.token) {
+        setSyncStatus("Token 不能为空。", "err");
+        return;
+      }
+      await pushToGitHub();
+    });
+
+    document.getElementById("btn-pull-sync").addEventListener("click", async () => {
+      syncCfg.owner = document.getElementById("gh-owner").value.trim() || "yechen112";
+      syncCfg.repo = document.getElementById("gh-repo").value.trim() || "ai-learning-site";
+      syncCfg.branch = document.getElementById("gh-branch").value.trim() || "main";
+      syncCfg.token = document.getElementById("gh-token").value.trim();
+      saveSyncCfg();
+      await pullFromGitHub(false);
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ai-learning-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("import-json-input").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || (!Array.isArray(parsed.records) && !Array.isArray(parsed.logs))) {
+            throw new Error("缺少 records 或 logs 数组");
+          }
+          state = normalizeState(parsed);
+          persistAndSync();
+          alert("导入成功！");
+        } catch (err) {
+          alert("导入失败：" + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    document.getElementById("rec-date").value = new Date().toISOString().slice(0, 10);
+    document.getElementById("gh-owner").value = syncCfg.owner;
+    document.getElementById("gh-repo").value = syncCfg.repo;
+    document.getElementById("gh-branch").value = syncCfg.branch;
+    document.getElementById("gh-token").value = syncCfg.token;
+
+    render();
+    if (syncCfg.token) {
+      pullFromGitHub(true).then((res) => {
+        if (res === "not_found") {
+          setSyncStatus("云端暂无 data.json，点击「保存并立即同步」即可创建。");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
