@@ -1,15 +1,69 @@
 {
   "updatedAt": "2026-12-19T12:00:00.000Z",
   "courses": [
-    { "id": "c1", "stage": "阶段一 · AI 入门", "title": "认识 AI、LLM、Prompt 与 Agent", "desc": "理解生成式 AI、大语言模型、提示词和智能体的基本概念。", "status": "done" },
-    { "id": "c3", "stage": "阶段二 · 网页开发", "title": "HTML：制作第一个网页", "desc": "学习网页结构、标题、段落、列表和按钮。", "status": "todo" },
-    { "id": "c4", "stage": "阶段二 · 网页开发", "title": "CSS：美化营销落地页", "desc": "学习颜色、字体、间距、布局和响应式设计。", "status": "todo" },
-    { "id": "c5", "stage": "阶段二 · 网页开发", "title": "JavaScript：加入网页交互", "desc": "学习按钮事件、表单和基础交互。", "status": "todo" },
-    { "id": "c6", "stage": "阶段三 · 编程与数据", "title": "Python 编程基础", "desc": "从变量、条件判断、循环和函数开始。", "status": "todo" },
-    { "id": "c7", "stage": "阶段三 · 编程与数据", "title": "数据采集与分析", "desc": "学习网页数据采集、数据清洗和基础分析。", "status": "todo" },
-    { "id": "c8", "stage": "阶段四 · 自动化与 Agent", "title": "API 与多模型连接", "desc": "理解 HTTP、JSON、API，并尝试连接不同模型。", "status": "todo" },
-    { "id": "c9", "stage": "阶段四 · 自动化与 Agent", "title": "自动化工作流与 AI Agent", "desc": "学习工作流、工具调用和多步骤任务执行。", "status": "todo" },
-    { "id": "c10", "stage": "阶段五 · 网络安全", "title": "网络安全与授权渗透测试基础", "desc": "学习网络基础、常见风险、授权测试和漏洞修复。", "status": "todo" }
+    {
+      "id": "c1",
+      "stage": "阶段一 · AI 入门",
+      "title": "认识 AI、LLM、Prompt 与 Agent",
+      "desc": "理解生成式 AI、大语言模型、提示词和智能体的基本概念。",
+      "status": "done"
+    },
+    {
+      "id": "c3",
+      "stage": "阶段二 · 网页开发",
+      "title": "HTML：制作第一个网页",
+      "desc": "学习网页结构、标题、段落、列表和按钮。",
+      "status": "todo"
+    },
+    {
+      "id": "c4",
+      "stage": "阶段二 · 网页开发",
+      "title": "CSS：美化营销落地页",
+      "desc": "学习颜色、字体、间距、布局和响应式设计。",
+      "status": "todo"
+    },
+    {
+      "id": "c5",
+      "stage": "阶段二 · 网页开发",
+      "title": "JavaScript：加入网页交互",
+      "desc": "学习按钮事件、表单和基础交互。",
+      "status": "todo"
+    },
+    {
+      "id": "c6",
+      "stage": "阶段三 · 编程与数据",
+      "title": "Python 编程基础",
+      "desc": "从变量、条件判断、循环和函数开始。",
+      "status": "todo"
+    },
+    {
+      "id": "c7",
+      "stage": "阶段三 · 编程与数据",
+      "title": "数据采集与分析",
+      "desc": "学习网页数据采集、数据清洗和基础分析。",
+      "status": "todo"
+    },
+    {
+      "id": "c8",
+      "stage": "阶段四 · 自动化与 Agent",
+      "title": "API 与多模型连接",
+      "desc": "理解 HTTP、JSON、API，并尝试连接不同模型。",
+      "status": "todo"
+    },
+    {
+      "id": "c9",
+      "stage": "阶段四 · 自动化与 Agent",
+      "title": "自动化工作流与 AI Agent",
+      "desc": "学习工作流、工具调用和多步骤任务执行。",
+      "status": "todo"
+    },
+    {
+      "id": "c10",
+      "stage": "阶段五 · 网络安全",
+      "title": "网络安全与授权渗透测试基础",
+      "desc": "学习网络基础、常见风险、授权测试和漏洞修复。",
+      "status": "todo"
+    }
   ],
   "records": [
     {
