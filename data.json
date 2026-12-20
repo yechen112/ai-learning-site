@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:19:41.462Z",
+  "updatedAt": "2026-12-20T23:20:16.251Z",
   "courses": [
     {
       "id": "c1",
@@ -101,6 +101,15 @@
       "title": "学习 background-color 背景颜色属性（实战验收通过）",
       "content": "background-color（Background Color，背景颜色属性）：用于设置 HTML 元素背景区域的颜色。例如 body { background-color: lightblue; } 可以把网页主体背景设置为浅蓝色。\n\ncolor（文字颜色属性）：设置文字本身的颜色，例如 color: blue; 会让文字显示为蓝色。\n\nCSS 选择器（Selector，选择器）：指定要应用样式的 HTML 元素。body 是网页主体元素的选择器；使用 body 选择器设置背景，通常会影响整个页面的主体背景。\n\nbody（网页主体）：HTML 文档中存放页面主要可见内容的区域。给 body 设置背景颜色，可以为网页主体设置背景。\n\nlightblue（浅蓝色）：CSS 内置颜色名称，可直接用作颜色属性值。\n\nCSS 声明（Declaration，声明）：由属性、冒号、属性值和分号组成，例如 background-color: lightblue;，表示将背景颜色设为浅蓝色。\n\n代码示例：\nbody {\n  background-color: lightblue;\n}\n\n代码解释：body 选择器选中网页主体；background-color 指定背景颜色；lightblue 是浅蓝色属性值。花括号包住声明，分号结束这条声明。\n\n与上一知识点的区别：color 改变文字颜色，background-color 改变元素背景颜色。两者可以同时使用，互不替代。\n\n当前学习状态：已讲解，待实战验收。尚未收到用户修改后的网页截图，不代表实战通过或已经掌握。\n\n实战操作与验收结果：\n1. 在 first-page.html 的 head（网页头部）中的 style（样式标签）内保留原有 h1 样式，并新增 body { background-color: lightblue; }。\n2. body（网页主体）选择器选中网页主体；background-color（背景颜色属性）设置背景；lightblue（浅蓝色）是颜色值。\n3. 按 Command + S 保存文件，再按 Command + R 刷新浏览器。\n4. 用户提交的浏览器截图显示整个网页背景为浅蓝色，主标题仍为蓝色，段落、二级标题、技能文字和按钮均正常显示，没有明显内容丢失。\n\n验收状态：背景颜色实战已通过截图验收。当前确认实战通过；尚未完成术语理解测试，因此不标记为完全掌握。",
       "next": "下一知识点：学习 CSS 字体大小 font-size 和字体样式 font-family，并通过实战调整标题与正文。"
+    },
+    {
+      "id": "r5",
+      "date": "2026-12-20",
+      "courseId": "c4",
+      "topic": "CSS：字体大小 font-size",
+      "title": "学习 font-size 字体大小属性（已讲解，待实战验收）",
+      "content": "font-size（Font Size，字体大小属性）：CSS（Cascading Style Sheets，层叠样式表）中用于控制文字显示尺寸的属性。它只改变文字大小，不改变文字内容。\n\nCSS（层叠样式表）：用于控制网页外观的样式语言，可以设置颜色、字体、间距、边框和布局。\n\nh1（一级标题标签）：HTML（HyperText Markup Language，超文本标记语言）中表示页面主要标题的元素。CSS 中写 h1 作为选择器时，会选中页面中的一级标题。\n\np（Paragraph，段落标签）：HTML 中表示普通段落文字的元素。CSS 中写 p 作为选择器时，会选中页面中的段落。\n\npx（Pixel，像素）：CSS 常用的长度单位，用来表示屏幕上的尺寸，例如字体大小、边框宽度和间距。\n\nCSS 选择器（Selector，选择器）：指定哪些 HTML 元素需要应用样式，例如 h1 和 p。\n\nCSS 属性（Property，属性）：指定要调整的外观项目，例如 font-size 表示字体大小。\n\nCSS 属性值（Value，属性值）：指定属性具体设置成什么，例如 48px 表示 48 像素。\n\nCSS 声明（Declaration，声明）：由属性和属性值组成，例如 font-size: 48px;。\n\n代码示例：\nh1 {\n  font-size: 48px;\n}\n\np {\n  font-size: 20px;\n}\n\n代码解释：第一条规则选中一级标题，将字体大小设为 48px；第二条规则选中段落，将字体大小设为 20px。数字越大，文字通常显示得越大。\n\n实战任务：在 first-page.html 的 head（网页头部）中 style（样式标签）内，新增 h1 { font-size: 48px; } 和 p { font-size: 20px; }，保留已有颜色和背景规则；保存后刷新浏览器，检查标题和段落大小是否改变。\n\n学习状态：已讲解，待实战验收。尚未收到操作截图，不代表实战通过或已掌握。",
+      "next": "完成 font-size 字体大小实战并提交浏览器截图，验收后再学习 font-family 字体系列。"
     }
   ]
 }
