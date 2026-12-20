@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:17:53.453Z",
+  "updatedAt": "2026-12-20T23:19:41.462Z",
   "courses": [
     {
       "id": "c1",
@@ -98,9 +98,9 @@
       "date": "2026-12-20",
       "courseId": "c4",
       "topic": "CSS：设置网页背景颜色 background-color",
-      "title": "学习 background-color 背景颜色属性（已讲解，待实战验收）",
-      "content": "background-color（Background Color，背景颜色属性）：用于设置 HTML 元素背景区域的颜色。例如 body { background-color: lightblue; } 可以把网页主体背景设置为浅蓝色。\n\ncolor（文字颜色属性）：设置文字本身的颜色，例如 color: blue; 会让文字显示为蓝色。\n\nCSS 选择器（Selector，选择器）：指定要应用样式的 HTML 元素。body 是网页主体元素的选择器；使用 body 选择器设置背景，通常会影响整个页面的主体背景。\n\nbody（网页主体）：HTML 文档中存放页面主要可见内容的区域。给 body 设置背景颜色，可以为网页主体设置背景。\n\nlightblue（浅蓝色）：CSS 内置颜色名称，可直接用作颜色属性值。\n\nCSS 声明（Declaration，声明）：由属性、冒号、属性值和分号组成，例如 background-color: lightblue;，表示将背景颜色设为浅蓝色。\n\n代码示例：\nbody {\n  background-color: lightblue;\n}\n\n代码解释：body 选择器选中网页主体；background-color 指定背景颜色；lightblue 是浅蓝色属性值。花括号包住声明，分号结束这条声明。\n\n与上一知识点的区别：color 改变文字颜色，background-color 改变元素背景颜色。两者可以同时使用，互不替代。\n\n当前学习状态：已讲解，待实战验收。尚未收到用户修改后的网页截图，不代表实战通过或已经掌握。",
-      "next": "在 first-page.html 的 head 区域现有 style 标签内，添加 body { background-color: lightblue; }；保存并刷新浏览器，检查页面背景是否变成浅蓝色，原有蓝色主标题和其他内容是否保留。"
+      "title": "学习 background-color 背景颜色属性（实战验收通过）",
+      "content": "background-color（Background Color，背景颜色属性）：用于设置 HTML 元素背景区域的颜色。例如 body { background-color: lightblue; } 可以把网页主体背景设置为浅蓝色。\n\ncolor（文字颜色属性）：设置文字本身的颜色，例如 color: blue; 会让文字显示为蓝色。\n\nCSS 选择器（Selector，选择器）：指定要应用样式的 HTML 元素。body 是网页主体元素的选择器；使用 body 选择器设置背景，通常会影响整个页面的主体背景。\n\nbody（网页主体）：HTML 文档中存放页面主要可见内容的区域。给 body 设置背景颜色，可以为网页主体设置背景。\n\nlightblue（浅蓝色）：CSS 内置颜色名称，可直接用作颜色属性值。\n\nCSS 声明（Declaration，声明）：由属性、冒号、属性值和分号组成，例如 background-color: lightblue;，表示将背景颜色设为浅蓝色。\n\n代码示例：\nbody {\n  background-color: lightblue;\n}\n\n代码解释：body 选择器选中网页主体；background-color 指定背景颜色；lightblue 是浅蓝色属性值。花括号包住声明，分号结束这条声明。\n\n与上一知识点的区别：color 改变文字颜色，background-color 改变元素背景颜色。两者可以同时使用，互不替代。\n\n当前学习状态：已讲解，待实战验收。尚未收到用户修改后的网页截图，不代表实战通过或已经掌握。\n\n实战操作与验收结果：\n1. 在 first-page.html 的 head（网页头部）中的 style（样式标签）内保留原有 h1 样式，并新增 body { background-color: lightblue; }。\n2. body（网页主体）选择器选中网页主体；background-color（背景颜色属性）设置背景；lightblue（浅蓝色）是颜色值。\n3. 按 Command + S 保存文件，再按 Command + R 刷新浏览器。\n4. 用户提交的浏览器截图显示整个网页背景为浅蓝色，主标题仍为蓝色，段落、二级标题、技能文字和按钮均正常显示，没有明显内容丢失。\n\n验收状态：背景颜色实战已通过截图验收。当前确认实战通过；尚未完成术语理解测试，因此不标记为完全掌握。",
+      "next": "下一知识点：学习 CSS 字体大小 font-size 和字体样式 font-family，并通过实战调整标题与正文。"
     }
   ]
 }
